@@ -34,481 +34,359 @@
     font-weight: 100 900; font-style: normal; font-display: swap;
   }
 
-    :root{
-      --bg:#ffffff; --fg:#000000; --muted:#f7f7f7;
-      --accent:#0d7377; --accent-hover:#0a5c5f;
-      --warn:#ffefef; --border:#000000;
-      --note:#fffef0; --note-border:#e7d27c;
-      --quiet:#f0f7ff; --quiet-border:#b3d4fc;
-      --card:#ffffff; --border-soft:#dddddd; --tag-bg:#fafafa;
-      --secondary-bg:#e0e0e0; --secondary-fg:#000000;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg:#111827; --fg:#e5e7eb; --muted:#1f2937; --border:#374151;
-        --warn:#3a1c1c; --note:#2a2810; --note-border:#7a6820;
-        --quiet:#0f1e35; --quiet-border:#2d5a9e;
-        --card:#1f2937; --border-soft:#374151; --tag-bg:#1f2937;
-        --secondary-bg:#374151; --secondary-fg:#e5e7eb;
-      }
-    }
-    html.dark {
-      --bg:#111827; --fg:#e5e7eb; --muted:#1f2937; --border:#374151;
-      --warn:#3a1c1c; --note:#2a2810; --note-border:#7a6820;
-      --quiet:#0f1e35; --quiet-border:#2d5a9e;
-      --card:#1f2937; --border-soft:#374151; --tag-bg:#1f2937;
-      --secondary-bg:#374151; --secondary-fg:#e5e7eb;
-    }
-    html.light {
-      --bg:#ffffff; --fg:#000000; --muted:#f7f7f7; --border:#000000;
-      --warn:#ffefef; --note:#fffef0; --note-border:#e7d27c;
-      --quiet:#f0f7ff; --quiet-border:#b3d4fc;
-      --card:#ffffff; --border-soft:#dddddd; --tag-bg:#fafafa;
-      --secondary-bg:#e0e0e0; --secondary-fg:#000000;
-    }
-    .icon-btn {
-      position:fixed; top:16px; right:16px; z-index:999;
-      width:38px !important; height:38px !important; padding:0 !important;
-      border-radius:10px; background:var(--muted) !important;
-      border:1px solid rgba(128,128,128,.4) !important;
-      display:grid; place-items:center; color:var(--fg) !important;
-      cursor:pointer; transition:opacity .15s;
-    }
-    .icon-btn:hover { opacity:.75; background:var(--muted) !important; }
-    body{
-      font-family:"Inter", -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-      background:var(--bg); color:var(--fg);
-      padding:20px; max-width:800px; margin:0 auto; line-height:1.55;
-      padding-top: max(20px, env(safe-area-inset-top));
-      padding-bottom: max(20px, env(safe-area-inset-bottom));
-      padding-left: max(20px, env(safe-area-inset-left));
-      padding-right: max(20px, env(safe-area-inset-right));
-      position: relative;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation;
-      accent-color: var(--accent);
-    }
-    h1{ margin:0 0 8px 0; }
-    /* Platz für den feststehenden Farbschema-Knopf */
-    @media (max-width: 760px) { h1{ padding-right: 52px; } }
-    .muted{ opacity:.8; }
-    .small{ font-size:14px; }
-    .progress-wrap{ margin:16px 0 8px; }
-    .progress-text{ font-size:14px; opacity:.85; margin-bottom:4px; }
-    progress{
-      width:100%; height:10px;
-      -webkit-appearance:none; appearance:none; border:none; border-radius:5px;
-      background:#e6efef; overflow:hidden;
-    }
-    progress::-webkit-progress-bar{ background:#e6efef; border-radius:5px; }
-    progress::-webkit-progress-value{ background:var(--accent); border-radius:5px; transition:width .25s ease; }
-    progress::-moz-progress-bar{ background:var(--accent); border-radius:5px; }
-    .card{
-      border:1px solid var(--border); border-radius:10px; padding:16px; background:var(--muted);
-    }
-    .situation{ font-weight:600; margin-bottom:12px; outline:none; }
-    .option{
-      background:var(--card); border:1px solid var(--border-soft); border-radius:10px;
-      padding:12px; margin:8px 0; cursor:pointer; display:flex; gap:10px; align-items:flex-start;
-      transition:border-color .2s ease, box-shadow .2s ease;
-    }
-    .option:hover{ border-color:var(--accent); box-shadow:0 1px 0 rgba(0,0,0,.04); }
-    .option input{ margin-top:3px; }
-    .controls{ display:flex; gap:12px; margin-top:16px; flex-wrap:wrap; }
-    button{
-      padding:12px 16px; font-size:16px; cursor:pointer; border:none; border-radius:8px;
-      background:var(--accent); color:#fff; transition:background .2s ease;
-    }
-    button:hover{ background:var(--accent-hover);}
-    button.secondary{ background:var(--secondary-bg); color:var(--secondary-fg); }
-    .unbeantwortet{ background-color:var(--warn); border:1px solid #f59a9a; }
-    .ergebnis{
-      display:none; margin-top:24px; padding:16px; border:1px solid var(--border); border-radius:10px; background:var(--card);
-    }
-    .badges{ display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
-    .badge{ border:1px solid var(--border-soft); border-radius:999px; padding:6px 10px; font-size:12px; background:var(--tag-bg); }
-    .note-box{
-      background:var(--note); border:1px solid var(--note-border);
-      border-radius:10px; padding:14px; margin:16px 0;
-    }
-    .quiet-box{
-      background:var(--quiet); border:1px solid var(--quiet-border);
-      border-radius:10px; padding:14px; margin:16px 0;
-    }
-    .note-box h3, .quiet-box h3{ margin:0 0 6px 0; font-size:15px; }
+:root {
+  --teal: #0d7377;
+  --teal-dark: #0a5c5f;
+  --teal-ink: #0a5c5f;
+  --teal-soft: #d6ecec;
+  --teal-light: #e6f3f3;
+  --bg: #f6f8f7;
+  --bg2: #eaf2f1;
+  --card: #ffffff;
+  --ink: #0b1818;
+  --body: #2d3d3d;
+  --muted: #5f6f6f;
+  --border: #e4eae9;
+  --warn: #b45309;
+  --warn-soft: #fef3c7;
+  --warn-ink: #92400e;
+  --shadow-card: 0 1px 0 rgba(0,0,0,.02), 0 12px 28px rgba(13,24,24,.08);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  html:not(.light) {
+    --teal-ink: #6fd0ca;
+    --bg: #0a1414; --bg2: #0f1c1c; --card: #14252a;
+    --ink: #eef2f1; --body: #b8c2c1; --muted: #8a9998;
+    --border: #1f3030; --teal-light: #1a3033; --teal-soft: #1e3d3f;
+    --warn: #f59e0b; --warn-soft: #3a2812; --warn-ink: #fcd38a;
+    --shadow-card: 0 1px 0 rgba(0,0,0,.4), 0 12px 28px rgba(0,0,0,.35);
+    --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+    color-scheme: dark;
+  }
+}
+html.dark {
+  --teal-ink: #6fd0ca;
+  --bg: #0a1414; --bg2: #0f1c1c; --card: #14252a;
+  --ink: #eef2f1; --body: #b8c2c1; --muted: #8a9998;
+  --border: #1f3030; --teal-light: #1a3033; --teal-soft: #1e3d3f;
+  --warn: #f59e0b; --warn-soft: #3a2812; --warn-ink: #fcd38a;
+  --shadow-card: 0 1px 0 rgba(0,0,0,.4), 0 12px 28px rgba(0,0,0,.35);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--body);
+  font-size: 16px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+}
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+h1, h2, h3 { color: var(--ink); }
+.app {
+  max-width: 720px; margin: 0 auto;
+  min-height: 100vh; min-height: 100dvh;
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; gap: 14px;
+}
+.ic { width: 18px; height: 18px; flex-shrink: 0; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; padding: 0; border: 0; }
+:focus-visible { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
 
-    footer{ margin-top:40px; padding-top:12px; font-size:13px; opacity:.6; text-align:center; }
-    footer a{ color:inherit; text-decoration:none; transition: opacity .15s; }
-    footer a:hover{ opacity: .65; }
+/* Kopf */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; padding: 14px 0 2px;
+}
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand .logo { width: 42px; height: 42px; flex-shrink: 0; border-radius: 10px; filter: drop-shadow(0 3px 6px rgba(13,115,119,.22)); }
+.brand-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.brand-name { margin: 0; font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; line-height: 1.15; }
+.brand-sub { margin: 0; font-size: 12px; line-height: 1.3; letter-spacing: -.005em; color: var(--muted); font-weight: 500; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--card); border: 1px solid var(--border);
+  display: grid; place-items: center;
+  color: var(--body); cursor: pointer; flex-shrink: 0; padding: 0;
+}
+.icon-btn:hover { background: var(--teal-light); }
+.icon-btn:active { background: var(--teal-soft); }
 
-    @media (max-width:600px){
-      body{
-        padding:12px;
-        padding-top: max(12px, env(safe-area-inset-top));
-        padding-bottom: max(12px, env(safe-area-inset-bottom));
-        padding-left: max(12px, env(safe-area-inset-left));
-        padding-right: max(12px, env(safe-area-inset-right));
-      }
-      button{ width:100%; }
-      .controls{ gap:8px; }
-    }
-  </style>
+/* Karten */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 18px 16px;
+  box-shadow: var(--shadow-card);
+}
+.card h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+.lead { margin: 0; font-size: 16px; line-height: 1.55; color: var(--body); }
+
+/* Einstieg über der ersten Situation */
+.intro { display: flex; flex-direction: column; gap: 10px; }
+.intro .lead { color: var(--ink); }
+
+/* Aufklappbare Bereiche */
+.fold { background: var(--card); border: 1px solid var(--border); border-radius: 14px; }
+.fold > summary {
+  list-style: none; cursor: pointer; min-height: 48px; padding: 12px 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; color: var(--ink); font-size: 15px;
+  border-radius: 14px;
+}
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary:hover { background: var(--teal-light); }
+.fold > summary .chev { margin-left: auto; color: var(--muted); transition: transform .2s; }
+.fold[open] > summary .chev { transform: rotate(180deg); }
+.fold-body { padding: 2px 16px 14px; font-size: 15px; line-height: 1.55; }
+.fold-body ul { margin: 0; padding-left: 20px; }
+.fold-body li + li { margin-top: 4px; }
+.fold-body p { margin: 0 0 8px; }
+.ears { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.ears div { display: flex; flex-direction: column; }
+.ears dt { font-weight: 700; color: var(--ink); }
+.ears dd { margin: 0; }
+.source { margin: 12px 0 0 !important; font-size: 13px; line-height: 1.45; color: var(--muted); }
+
+/* Frage-Ansicht */
+.quiz-card { display: flex; flex-direction: column; gap: 14px; }
+.quiz-meta { font-size: 14px; color: var(--muted); }
+.quiz-meta strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--bg2); border-radius: 3px; overflow: hidden; margin-top: -6px; }
+.bar-fill { height: 100%; width: 0; background: var(--teal); border-radius: 3px; transition: width .2s ease; }
+.situation {
+  margin: 0; background: var(--teal-light);
+  border: 1px solid color-mix(in srgb, var(--teal) 22%, transparent);
+  border-radius: 14px; padding: 14px 16px;
+  font-size: 16.5px; line-height: 1.55; color: var(--ink);
+}
+.situation:focus { outline: none; }
+.ask { margin: 0; font-size: 16px; font-weight: 800; color: var(--ink); }
+
+.options { display: flex; flex-direction: column; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.opt {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 12px 14px;
+  background: var(--bg2); border: 1.5px solid transparent; border-radius: 12px;
+  cursor: pointer; color: var(--ink);
+  transition: background .15s, border-color .15s;
+  -webkit-user-select: none; user-select: none;
+}
+.opt:hover { border-color: color-mix(in srgb, var(--teal) 45%, transparent); }
+.opt:active { transform: scale(.99); }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.opt-dot {
+  flex: 0 0 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--muted); background: var(--card);
+  display: grid; place-items: center;
+}
+.opt-text { flex: 1; min-width: 0; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.opt:has(input:focus-visible) { outline: 3px solid var(--teal-ink); outline-offset: 2px; }
+.opt.is-selected { background: var(--teal-light); border-color: var(--teal); }
+.opt.is-selected .opt-dot { border-color: var(--teal); }
+.opt.is-selected .opt-dot::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
+html.dark .opt.is-selected .opt-dot { border-color: var(--teal-ink); }
+html.dark .opt.is-selected .opt-dot::after { background: var(--teal-ink); }
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .opt.is-selected .opt-dot { border-color: var(--teal-ink); }
+  html:not(.light) .opt.is-selected .opt-dot::after { background: var(--teal-ink); }
+}
+.options.missing .opt { border-color: color-mix(in srgb, var(--warn) 55%, transparent); }
+
+/* Aktionsleiste unten */
+.actionbar {
+  position: sticky; bottom: 0; z-index: 5;
+  margin: 0 -16px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.actionbar-row { display: flex; gap: 8px; }
+.hint {
+  margin: 0; padding: 9px 12px; border-radius: 10px;
+  background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+  color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.4;
+}
+.hint:empty { display: none; }
+.btn {
+  min-height: 52px; padding: 12px 16px; border-radius: 14px; border: 0;
+  font-size: 16px; font-weight: 700; letter-spacing: -.01em; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: background .15s, transform .1s;
+}
+.btn:active { transform: scale(.985); }
+.btn.primary { flex: 1; background: var(--teal); color: #fff; }
+.btn.primary:hover { background: var(--teal-dark); }
+.btn.secondary { background: var(--card); color: var(--ink); border: 1px solid var(--border); }
+.btn.secondary:hover { background: var(--teal-light); }
+.btn-back { flex: 0 0 auto; padding: 12px 14px; }
+.btn .ic { width: 18px; height: 18px; }
+
+/* Ergebnis */
+#res-card:focus { outline: none; }
+.ear-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ear-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 16px; color: var(--ink); }
+.ear-row .ear-name { font-weight: 500; }
+.ear-row .ear-count { font-variant-numeric: tabular-nums; color: var(--body); white-space: nowrap; font-size: 15px; }
+.ear-item.is-top .ear-name, .ear-item.is-top .ear-count { font-weight: 800; color: var(--ink); }
+.ear-track { margin-top: 5px; height: 12px; background: var(--bg2); border-radius: 4px; overflow: hidden; }
+.ear-fill { height: 100%; background: var(--teal); border-radius: 4px; min-width: 0; }
+html.dark .ear-fill { background: var(--teal-ink); }
+@media (prefers-color-scheme: dark) { html:not(.light) .ear-fill { background: var(--teal-ink); } }
+.ear-block + .ear-block { margin-top: 14px; }
+.ear-block h3 { margin: 10px 0 4px; font-size: 16px; font-weight: 800; letter-spacing: -.01em; }
+.ear-block p { margin: 0; }
+.extra { margin: 12px 0 0; color: var(--body); }
+.next-step {
+  margin: 0; background: var(--teal-light);
+  border: 1px solid color-mix(in srgb, var(--teal) 25%, transparent);
+  border-radius: 14px; padding: 14px 16px; color: var(--ink); font-weight: 700;
+}
+.note { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.review { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.review li { padding-top: 12px; border-top: 1px solid var(--border); }
+.review li:first-child { border-top: 0; padding-top: 0; }
+.rv-sit { margin: 0 0 4px !important; color: var(--body); }
+.rv-num { font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+.rv-ans { margin: 0 0 2px !important; color: var(--ink); font-weight: 600; }
+.rv-ear { margin: 0 !important; font-size: 14px; color: var(--muted); }
+.rv-ear strong { color: var(--ink); font-weight: 700; }
+
+/* Fußzeile */
+.footer {
+  text-align: center; font-size: 13px; color: var(--muted);
+  padding: 6px 4px calc(16px + env(safe-area-inset-bottom)); line-height: 1.6; margin-top: auto;
+}
+.footer a { color: var(--muted); text-decoration: none; display: inline-block; padding: 12px 8px; min-height: 44px; min-width: 44px; }
+.footer a:hover { text-decoration: underline; }
+
+@media (max-width: 360px) {
+  .app { gap: 12px; }
+  .card { padding: 16px 14px; }
+  .situation { font-size: 16px; padding: 12px 14px; }
+  .opt { padding: 11px 12px; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
 </head>
 <body>
-<button class="icon-btn" id="theme-btn" aria-label="Farbschema umschalten">
-  <svg id="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-  <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-</button>
-<h1>Selbsttest: Mit welchem „Ohr" hörst du?</h1>
-<p class="muted small">
-  Dieser Selbsttest hilft dir, dein spontanes „Hören" nach dem 4-Ohren-Modell von Schulz von Thun zu reflektieren.
-</p>
+<div class="app">
 
-<div class="progress-wrap" aria-live="polite">
-  <div class="progress-text" id="progressText">Frage 1 von 12</div>
-  <progress id="progressBar" max="12" value="1"></progress>
-</div>
-
-<div class="card" id="frageCard">
-  <div class="situation" id="situationText" tabindex="-1"></div>
-  <form id="formAntworten" role="radiogroup" aria-labelledby="situationText"></form>
-</div>
-
-<div class="controls">
-  <button class="secondary" id="btnZurueck" type="button">Zurück</button>
-  <button id="btnWeiter" type="button">Weiter</button>
-  <button id="btnAuswerten" type="button" style="display:none;">Auswerten</button>
-</div>
-
-<div class="ergebnis" id="ergebnisBox"></div>
-
-<script>
-function shuffle(array){
-  for(let i=array.length-1;i>0;i--){
-    const j = Math.floor(Math.random()*(i+1));
-    [array[i],array[j]] = [array[j],array[i]];
-  }
-  return array;
-}
-
-const fragen = shuffle([
-  // 1 Übergabe
-  {
-    situation: "Es ist morgens bei der Übergabe. Deine Praxisanleiterin schaut dich direkt an, runzelt leicht die Stirn und sagt mit ernstem Ton: „Bei Frau K. musst du heute besonders gut auf die Haut achten. Da hat sich in den letzten Tagen etwas verändert.\"",
-    optionen: [
-      { text: "Sie hält mich wohl für nicht gründlich genug.", ohr: "Beziehungsohr" },
-      { text: "Bei Frau K. gibt es konkret etwas an der Haut zu beobachten.", ohr: "Sachohr" },
-      { text: "Sie macht sich Sorgen – das Thema ist ihr wirklich wichtig.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll heute besonders genau auf ihre Haut achten.", ohr: "Appellohr" }
-    ]
-  },
-  // 2 Stationsalltag
-  {
-    situation: "Auf einer hektischen Spätschicht läufst du mit einer Kollegin durch den Flur. Sie wirkt abgehetzt, legt Akten auf den Wagen und sagt im Vorbeigehen: „Hier ist es heute ganz schön stressig.\"",
-    optionen: [
-      { text: "Sie spielt auf mich an – ich gebe wohl nicht genug Gas.", ohr: "Beziehungsohr" },
-      { text: "Die Station ist heute wirklich voll und es ist viel zu tun.", ohr: "Sachohr" },
-      { text: "Sie ist überlastet und braucht Unterstützung.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll mit anpacken und etwas übernehmen.", ohr: "Appellohr" }
-    ]
-  },
-  // 3 Patientenkontakt
-  {
-    situation: "Du stellst dich einem neuen Patienten vor und erklärst freundlich, dass du Auszubildende:r in der Pflege bist. Er mustert dich kurz und sagt mit einem leichten Schmunzeln: „Du bist aber noch sehr jung.\"",
-    optionen: [
-      { text: "Er traut mir wohl nicht viel zu.", ohr: "Beziehungsohr" },
-      { text: "Er stellt fest, dass ich jung bin.", ohr: "Sachohr" },
-      { text: "Er ist unsicher, ob er sich mir anvertrauen kann.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll ihm zeigen, dass ich trotz meines Alters kompetent bin.", ohr: "Appellohr" }
-    ]
-  },
-  // 4 Unterricht/Skills Lab
-  {
-    situation: "Nach einer praktischen Übung im Skills Lab kommt die Lehrkraft zu dir. Sie verschränkt die Arme, schaut dich ernst an und sagt: „Beim nächsten Mal bitte genauer auf die Hygiene achten.\"",
-    optionen: [
-      { text: "Sie hält mich für schlampig – das trifft mich.", ohr: "Beziehungsohr" },
-      { text: "Ich habe Hygieneschritte nicht sauber eingehalten.", ohr: "Sachohr" },
-      { text: "Hygiene ist ihr extrem wichtig; das hat sie geärgert.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll beim nächsten Mal die Hygienepunkte bewusster umsetzen.", ohr: "Appellohr" }
-    ]
-  },
-  // 5 Visite (formell)
-  {
-    situation: "Während der Visite steht der Assistenzarzt am Bett, blickt in die Kurve und sagt knapp: „Bitte dokumentieren Sie die Vitalwerte lückenlos.\"",
-    optionen: [
-      { text: "Er zweifelt an mir – der Ton fühlt sich abwertend an.", ohr: "Beziehungsohr" },
-      { text: "Die Vitalwerte sollen vollständig dokumentiert werden.", ohr: "Sachohr" },
-      { text: "Er wirkt angespannt; die Doku ist ihm sehr wichtig.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll die Vitalwerte ab jetzt direkt nach jeder Messung dokumentieren.", ohr: "Appellohr" }
-    ]
-  },
-  // 6 Patientin im Zimmer
-  {
-    situation: "Du betrittst das Zimmer einer älteren Patientin, die dich schon erwartet. Als sie dich sieht, lächelt sie erleichtert: „Schön, dass du da bist.\"",
-    optionen: [
-      { text: "Sie mag mich; das fühlt sich wertschätzend an.", ohr: "Beziehungsohr" },
-      { text: "Sie nimmt meine Anwesenheit wahr – ich bin da.", ohr: "Sachohr" },
-      { text: "Sie war wohl einsam und ist jetzt erleichtert.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll mir ein paar Minuten Zeit für sie nehmen.", ohr: "Appellohr" }
-    ]
-  },
-  // 7 Pause/Peers
-  {
-    situation: "In der Pause schaut eine Mitschülerin in dein Berichtsheft, grinst und sagt halb im Scherz, halb ernst: „Du hast aber viel im Berichtsheft stehen.\"",
-    optionen: [
-      { text: "Sie ist neidisch oder lästert – das sticht.", ohr: "Beziehungsohr" },
-      { text: "Ich habe tatsächlich viele Einträge.", ohr: "Sachohr" },
-      { text: "Sie vergleicht sich und ist unsicher.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll ihr anbieten, ihr zu zeigen, wie ich dokumentiere.", ohr: "Appellohr" }
-    ]
-  },
-  // 8 Pflegekraft/Anweisung
-  {
-    situation: "Nach einer Behandlung ruft dir eine erfahrene Pflegefachkraft über den Flur zu: „Den Verbandswagen musst du nachher noch auffüllen.\"",
-    optionen: [
-      { text: "Sie hält mich für nachlässig – schon wieder so etwas.", ohr: "Beziehungsohr" },
-      { text: "Der Wagen ist leer und muss aufgefüllt werden.", ohr: "Sachohr" },
-      { text: "Sie ist genervt, weil das oft liegenbleibt.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll den Verbandswagen nachher auffüllen.", ohr: "Appellohr" }
-    ]
-  },
-  // 9 Dozentin (formell)
-  {
-    situation: "Am Ende der Stunde geht die Dozentin die Liste durch. Sie schaut zu dir, runzelt leicht die Stirn und sagt nüchtern: „Sie haben die Hausaufgabe nicht abgegeben.\"",
-    optionen: [
-      { text: "Sie hält mich für unzuverlässig – unangenehm.", ohr: "Beziehungsohr" },
-      { text: "Ich habe die Hausaufgabe nicht abgegeben.", ohr: "Sachohr" },
-      { text: "Sie ist enttäuscht oder genervt – das spürt man.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll die Hausaufgabe zeitnah nachreichen.", ohr: "Appellohr" }
-    ]
-  },
-  // 10 Patient beim Waschen
-  {
-    situation: "Du hilfst einem Patienten morgens bei der Körperpflege. Während du mit dem Waschlappen beginnst, verzieht er das Gesicht und sagt etwas ungeduldig: „Das Wasser ist aber ziemlich kalt.\"",
-    optionen: [
-      { text: "Er hält mich für unaufmerksam – das fühlt sich wie Kritik an.", ohr: "Beziehungsohr" },
-      { text: "Die Wassertemperatur passt nicht.", ohr: "Sachohr" },
-      { text: "Ihm ist unbehaglich, vielleicht friert er.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll das Wasser wärmer machen.", ohr: "Appellohr" }
-    ]
-  },
-  // 11 Feedbackgespräch
-  {
-    situation: "Nach deinem zweiten Praxistag nimmt sich die Praxisanleiterin kurz Zeit für ein Feedback. Sie lächelt und sagt: „Heute hast du selbstständiger gearbeitet als gestern.\"",
-    optionen: [
-      { text: "Heißt das, gestern war ich nicht gut genug?", ohr: "Beziehungsohr" },
-      { text: "Ich habe heute mehr Aufgaben allein übernommen.", ohr: "Sachohr" },
-      { text: "Sie freut sich über meine Entwicklung – das tut gut.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll dieses Niveau morgen halten.", ohr: "Appellohr" }
-    ]
-  },
-  // 12 Stationsküche
-  {
-    situation: "Du bringst Tabletts zurück in die Stationsküche. Eine Fachkraft spricht dich an, während sie Bestellungen einsortiert: „Denk bitte daran, die Essensbestellungen rechtzeitig abzugeben.\"",
-    optionen: [
-      { text: "Sie denkt wohl, dass ich oft etwas vergesse.", ohr: "Beziehungsohr" },
-      { text: "Für die Bestellungen gibt es eine Frist.", ohr: "Sachohr" },
-      { text: "Sie sorgt sich, weil sonst Chaos entsteht.", ohr: "Selbstoffenbarungsohr" },
-      { text: "Ich soll die Bestellungen rechtzeitig abgeben.", ohr: "Appellohr" }
-    ]
-  }
-]);
-
-// Zustand
-let index = 0;
-const selections = new Array(fragen.length).fill(null);
-const votes = { "Sachohr":0, "Beziehungsohr":0, "Selbstoffenbarungsohr":0, "Appellohr":0 };
-
-const progressText = document.getElementById("progressText");
-const progressBar  = document.getElementById("progressBar");
-const cardEl       = document.getElementById("frageCard");
-const formEl       = document.getElementById("formAntworten");
-const situationEl  = document.getElementById("situationText");
-const btnBack      = document.getElementById("btnZurueck");
-const btnNext      = document.getElementById("btnWeiter");
-const btnFinish    = document.getElementById("btnAuswerten");
-const resultEl     = document.getElementById("ergebnisBox");
-
-progressBar.max = fragen.length;
-
-// pro Frage die gemischte Antwort-Reihenfolge zwischenspeichern
-fragen.forEach(f => f._shuffled = null);
-
-function render(){
-  progressText.textContent = `Frage ${index + 1} von ${fragen.length}`;
-  progressBar.value = index + 1;
-
-  const f = fragen[index];
-  situationEl.textContent = f.situation;
-
-  if(!f._shuffled){
-    f._shuffled = shuffle([...f.optionen]);
-  }
-  const options = f._shuffled;
-
-  formEl.innerHTML = "";
-  cardEl.classList.remove("unbeantwortet");
-
-  options.forEach((opt, i) => {
-    const id = `opt_${index}_${i}`;
-    const label = document.createElement("label");
-    label.className = "option";
-    label.htmlFor = id;
-
-    const input = document.createElement("input");
-    input.type = "radio";
-    input.name = `frage_${index}`;
-    input.id = id;
-    input.value = i;
-
-    if(selections[index] === i){
-      input.checked = true;
-    }
-
-    const text = document.createElement("div");
-    text.textContent = opt.text;
-
-    label.appendChild(input);
-    label.appendChild(text);
-    formEl.appendChild(label);
-  });
-
-  btnBack.style.display   = index === 0 ? "none" : "inline-block";
-  btnNext.style.display   = index < fragen.length - 1 ? "inline-block" : "none";
-  btnFinish.style.display = index === fragen.length - 1 ? "inline-block" : "none";
-
-  // Fokus auf erste Option
-  const firstInput = formEl.querySelector('input[type="radio"]');
-  if(firstInput) firstInput.focus();
-}
-
-function currentSelectedIndex(){
-  const checked = formEl.querySelector('input[type="radio"]:checked');
-  if(!checked) return null;
-  return parseInt(checked.value,10);
-}
-
-btnNext.addEventListener("click", () => {
-  const selIdx = currentSelectedIndex();
-  if(selIdx === null){
-    cardEl.classList.add("unbeantwortet");
-    return;
-  }
-  cardEl.classList.remove("unbeantwortet");
-  selections[index] = selIdx;
-  index++;
-  render();
-});
-
-// Bugfix: aktuelle Auswahl beim Zurück-Klick speichern
-btnBack.addEventListener("click", () => {
-  const selIdx = currentSelectedIndex();
-  if(selIdx !== null) selections[index] = selIdx;
-  if(index > 0) index--;
-  render();
-});
-
-btnFinish.addEventListener("click", () => {
-  const selIdx = currentSelectedIndex();
-  if(selIdx === null){
-    cardEl.classList.add("unbeantwortet");
-    return;
-  }
-  cardEl.classList.remove("unbeantwortet");
-  selections[index] = selIdx;
-
-  // Zählen
-  Object.keys(votes).forEach(k => votes[k]=0);
-  for(let q=0; q<fragen.length; q++){
-    const chosenIdx = selections[q];
-    const opt = fragen[q]._shuffled[chosenIdx];
-    votes[opt.ohr]++;
-  }
-
-  const total = selections.length;
-  const perc = n => Math.round((n/total)*100);
-
-  // Mischtyp: dominante Ohren (±1 zum Maximum)
-  const maxVal = Math.max(...Object.values(votes));
-  const dominantOhren = Object.keys(votes).filter(k => votes[k] >= maxVal - 1);
-  // Stilles Ohr (±1 zum Minimum)
-  const minVal = Math.min(...Object.values(votes));
-  const stilleOhren = Object.keys(votes).filter(k => votes[k] <= minVal + 1 && votes[k] < maxVal);
-
-  const impulse = {
-    "Sachohr": "Du achtest stark auf Fakten und Inhalte. In der Pflege hilft das bei präziser Dokumentation und klaren Übergaben. Achte darauf, dass du Beziehungssignale und unausgesprochene Bedürfnisse nicht überhörst – besonders bei verunsicherten Patient:innen oder gestressten Kolleg:innen.",
-    "Beziehungsohr": "Du bist sensibel für Umgangston und Wertschätzung. Das macht dich aufmerksam im zwischenmenschlichen Bereich. Aber: Wenn dich etwas trifft, prüfe kurz, ob es wirklich um dich geht – oft sagt das Gegenüber mehr über sich selbst als über dich. Rückfragen hilft mehr als Grübeln.",
-    "Selbstoffenbarungsohr": "Du nimmst Stimmungen und Bedürfnisse gut wahr – eine echte Stärke in der Pflege. Achte zusätzlich auf die Sachebene: Was ist konkret zu tun, zu dokumentieren, zu entscheiden? Sonst kann das Gespür für andere dazu führen, dass Aufgaben liegenbleiben.",
-    "Appellohr": "Du hörst schnell heraus, was zu tun ist, und handelst. Das macht dich verlässlich. Aber: Mach einen kurzen Check vor dem Loslegen. Wollte das Gegenüber wirklich eine Handlung – oder war es nur ein Lagebericht, ein Gefühl, ein Hinweis? Nicht jede Aussage ist ein Auftrag."
-  };
-
-  const stilleImpulse = {
-    "Sachohr": "Du ignorierst häufig die Sachebene. Versuche bei wichtigen Aussagen zuerst ganz nüchtern zu fragen: Was ist hier der reine Inhalt? Was wird konkret gesagt?",
-    "Beziehungsohr": "Du achtest wenig auf die Beziehungsebene. Das kann entspannen, aber auch dazu führen, dass du zwischenmenschliche Spannungen spät bemerkst. Frag dich gelegentlich: Wie steht mein Gegenüber zu mir in diesem Moment?",
-    "Selbstoffenbarungsohr": "Das Selbstoffenbarungsohr ist bei dir eher leise. Dabei sagt das Gegenüber oft viel über sich selbst – Sorge, Stress, Unsicherheit. In der Pflege ist genau das der Schlüssel zu Bedürfnissen und Vertrauen.",
-    "Appellohr": "Du hörst Appelle seltener heraus. Das schützt dich davor, jede Äußerung als Auftrag zu nehmen – aber prüfe gelegentlich: Wartet hier jemand tatsächlich auf eine konkrete Handlung von mir?"
-  };
-
-  const dominantLabel = dominantOhren.length > 1
-    ? dominantOhren.join(" & ") + " (gleich stark)"
-    : dominantOhren[0];
-
-  const dominantBlock = dominantOhren
-    .map(o => `<p><strong>Impuls (${o}):</strong> ${impulse[o]}</p>`)
-    .join("");
-
-  const stilleBlock = stilleOhren.length > 0
-    ? `<div class="quiet-box">
-         <h3>Dein leisestes Ohr: ${stilleOhren.join(" & ")}</h3>
-         ${stilleOhren.map(o => `<p style="margin:4px 0;">${stilleImpulse[o]}</p>`).join("")}
-         <p class="small muted" style="margin-top:8px;">Hier liegt dein Entwicklungspotenzial: Das Ohr, das du am seltensten nutzt, trainierst du am stärksten, wenn du es bewusst aktivierst.</p>
-       </div>`
-    : "";
-
-  resultEl.innerHTML = `
-    <h2>Dein Ergebnis</h2>
-    <p>Dein aktuell dominantes Ohr: <strong>${dominantLabel}</strong></p>
-    <div class="badges">
-      <span class="badge">Sachohr: ${votes["Sachohr"]} (${perc(votes["Sachohr"])}%)</span>
-      <span class="badge">Beziehungsohr: ${votes["Beziehungsohr"]} (${perc(votes["Beziehungsohr"])}%)</span>
-      <span class="badge">Selbstoffenbarungsohr: ${votes["Selbstoffenbarungsohr"]} (${perc(votes["Selbstoffenbarungsohr"])}%)</span>
-      <span class="badge">Appellohr: ${votes["Appellohr"]} (${perc(votes["Appellohr"])}%)</span>
+  <!-- Symbole im Stil von Lucide (https://lucide.dev), ISC-Lizenz, © Lucide Contributors -->
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="icon.svg" alt="" width="42" height="42">
+      <div class="brand-text">
+        <h1 class="brand-name">4-Ohren-Selbsttest</h1>
+        <p class="brand-sub">Mit welchem Ohr hörst du?</p>
+      </div>
     </div>
-    ${dominantBlock}
-    ${stilleBlock}
+    <button class="icon-btn" id="theme-btn" type="button" aria-label="Farbschema umschalten">
+      <svg id="theme-icon-sun" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <svg id="theme-icon-moon" class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </header>
 
-    <div class="note-box">
-      <h3>Grenzen des Modells</h3>
-      <p style="margin:0 0 6px 0; font-size:14px;">Das 4-Ohren-Modell nach Schulz von Thun ist ein nützliches <em>Reflexionswerkzeug</em>, aber eine Vereinfachung der Realität:</p>
-      <ul style="margin:0; padding-left:20px; font-size:14px;">
-        <li>Reale Kommunikation spricht meist mehrere Ohren gleichzeitig an.</li>
-        <li>Kontext, Beziehung und Situation beeinflussen das Hören stark – du „hörst" nicht immer gleich.</li>
-        <li>Im Pflegealltag kommen sprachliche, kulturelle und gesundheitliche Besonderheiten hinzu (z. B. bei Demenz, Schmerz, Angst oder fremder Muttersprache).</li>
-        <li>Das Modell ersetzt keine Kommunikationsschulung – es ordnet und macht bewusst.</li>
-      </ul>
+  <!-- Situationen -->
+  <section id="view-quiz" aria-label="Situation">
+    <div class="stack">
+      <div class="intro" id="intro">
+        <p class="lead">Lies die Situation und wähle, was du spontan heraushörst. Es gibt kein Richtig oder Falsch.</p>
+        <details class="fold" id="ears-fold">
+          <summary>Was sind die vier Ohren?<svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="fold-body">
+            <dl class="ears">
+              <div><dt>Sachohr</dt><dd>Worum geht es? Welche Fakten höre ich?</dd></div>
+              <div><dt>Selbstoffenbarungsohr</dt><dd>Was sagt die Person über sich selbst? (auch: Selbstkundgabe)</dd></div>
+              <div><dt>Beziehungsohr</dt><dd>Wie steht sie zu mir? Was hält sie von mir?</dd></div>
+              <div><dt>Appellohr</dt><dd>Was soll ich tun?</dd></div>
+            </dl>
+            <p class="source">Quelle: Schulz von Thun F. Miteinander reden 1: Störungen und Klärungen. Reinbek: Rowohlt.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="card quiz-card">
+        <div class="quiz-meta">Situation <strong id="q-pos">1</strong> von <strong id="q-total">12</strong></div>
+        <div class="bar" role="progressbar" id="q-bar" aria-label="Fortschritt" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"><div class="bar-fill" id="q-fill"></div></div>
+        <p class="situation" id="q-text" tabindex="-1"></p>
+        <p class="ask" id="q-ask">Was hörst du zuerst?</p>
+        <div class="options" id="q-options" role="radiogroup" aria-labelledby="q-ask"></div>
+      </div>
     </div>
-
-    <p class="small muted" style="margin-top:12px;"><strong>Hinweis:</strong> Dieser Selbsttest ist eine Reflexionshilfe, kein diagnostischer Test. Je nach Situation und Stimmung kann dein „Hören" variieren.</p>
-
-    <div class="controls" style="margin-top:16px;">
-      <button class="secondary" type="button" id="btnRestart">Test neu starten</button>
+    <div class="actionbar" id="actionbar">
+      <p class="hint" id="q-hint" aria-live="polite"></p>
+      <div class="actionbar-row">
+        <button class="btn secondary btn-back" id="btn-back" type="button" aria-label="Zurück zur vorigen Situation"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Zurück</span></button>
+        <button class="btn primary" id="btn-main" type="button" aria-describedby="q-hint">Weiter</button>
+      </div>
     </div>
-  `;
-  resultEl.style.display = "block";
-  resultEl.scrollIntoView({ behavior:"smooth", block:"start" });
+  </section>
 
-  document.getElementById("btnRestart").addEventListener("click", () => {
-    location.reload();
-  });
-});
+  <!-- Ergebnis -->
+  <section id="view-result" hidden aria-labelledby="res-title">
+    <div class="stack">
+      <div class="card" id="res-card" tabindex="-1">
+        <h2 id="res-title">Dein Ergebnis</h2>
+        <p class="lead" id="res-lead">So hast du in den 12 Situationen gehört.</p>
+        <ul class="ear-list" id="res-bars"></ul>
+      </div>
 
-// Initial render
-render();
-</script>
+      <div class="card">
+        <h2>Dein lautestes Ohr</h2>
+        <div id="res-loud"></div>
+      </div>
 
-<footer>
-  <a href="https://florianloyns.com/Impressum/" target="_blank" rel="noopener noreferrer">Impressum</a>
-</footer>
+      <div class="card" id="res-quiet-card">
+        <h2>Dein leisestes Ohr</h2>
+        <div id="res-quiet"></div>
+        <p class="extra">Das Ohr, das du am seltensten nutzt, trainierst du am besten, indem du bewusst darauf achtest.</p>
+      </div>
+
+      <details class="fold">
+        <summary>Deine Antworten ansehen<svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="fold-body"><ol class="review" id="res-review"></ol></div>
+      </details>
+
+      <details class="fold">
+        <summary>Grenzen des Modells<svg class="ic chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="fold-body">
+          <p>Das Modell von Schulz von Thun hilft beim Nachdenken über Gespräche. Es vereinfacht aber:</p>
+          <ul>
+            <li>Die meisten Äußerungen sprechen mehrere Ohren zugleich an.</li>
+            <li>Wie du hörst, hängt von Situation, Beziehung und Stimmung ab. Du hörst nicht immer gleich.</li>
+            <li>In der Pflege kommen Sprache, Kultur und Gesundheit dazu, zum Beispiel bei Demenz, Schmerz, Angst oder einer anderen Muttersprache.</li>
+            <li>Zwölf Situationen sind eine Momentaufnahme, kein Test im wissenschaftlichen Sinn.</li>
+          </ul>
+        </div>
+      </details>
+
+      <p class="note">Dieser Selbsttest regt zum Nachdenken an. Er stellt keine Diagnose.</p>
+
+      <p class="next-step">Probier es aus: Achte heute in einem Gespräch bewusst auf das Ohr, das bei dir am leisesten war.</p>
+    </div>
+    <div class="actionbar">
+      <div class="actionbar-row">
+        <button class="btn primary" id="btn-again" type="button">Noch einmal</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <a href="https://florianloyns.com/Impressum/" target="_blank" rel="noopener noreferrer">Impressum</a>
+  </footer>
+</div>
 
 <script>
 // PWA: Service Worker registrieren
@@ -519,25 +397,326 @@ if ('serviceWorker' in navigator) {
 }
 </script>
 <script>
-(function() {
-  function syncThemeIcon() {
-    var isDark = document.documentElement.classList.contains('dark') ||
-      (!document.documentElement.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.getElementById('theme-icon-sun').style.display = isDark ? 'block' : 'none';
-    document.getElementById('theme-icon-moon').style.display = isDark ? 'none' : 'block';
-  }
-  try { var s = localStorage.getItem('theme'); if (s) document.documentElement.classList.add(s); } catch(e){}
-  syncThemeIcon();
-  document.getElementById('theme-btn').addEventListener('click', function() {
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- Farbschema ---------- */
+  function isDarkNow() {
     var html = document.documentElement;
-    var isDark = html.classList.contains('dark') ||
+    return html.classList.contains('dark') ||
       (!html.classList.contains('light') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+  function syncThemeIcon() {
+    var dark = isDarkNow();
+    $('theme-icon-sun').style.display = dark ? 'block' : 'none';
+    $('theme-icon-moon').style.display = dark ? 'none' : 'block';
+  }
+  try { var saved = localStorage.getItem('theme'); if (saved) document.documentElement.classList.add(saved); } catch (e) {}
+  syncThemeIcon();
+  $('theme-btn').addEventListener('click', function () {
+    var dark = isDarkNow();
+    var html = document.documentElement;
     html.classList.remove('dark', 'light');
-    html.classList.add(isDark ? 'light' : 'dark');
-    try { localStorage.setItem('theme', isDark ? 'light' : 'dark'); } catch(e){}
+    html.classList.add(dark ? 'light' : 'dark');
+    try { localStorage.setItem('theme', dark ? 'light' : 'dark'); } catch (e) {}
     syncThemeIcon();
   });
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeIcon);
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeIcon); } catch (e) {}
+
+  /* ---------- Daten: 12 Situationen ---------- */
+  var SACH = 'Sachohr', SELBST = 'Selbstoffenbarungsohr', BEZ = 'Beziehungsohr', APP = 'Appellohr';
+  var OHREN = [SACH, SELBST, BEZ, APP];
+
+  var SITUATIONEN = [
+    { // Übergabe
+      situation: 'Es ist morgens bei der Übergabe. Deine Praxisanleiterin schaut dich direkt an, runzelt leicht die Stirn und sagt mit ernstem Ton: „Bei Frau K. musst du heute besonders gut auf die Haut achten. Da hat sich in den letzten Tagen etwas verändert.“',
+      optionen: [
+        { text: 'Sie hält mich wohl für nicht gründlich genug.', ohr: BEZ },
+        { text: 'Bei Frau K. gibt es konkret etwas an der Haut zu beobachten.', ohr: SACH },
+        { text: 'Sie macht sich Sorgen. Das Thema ist ihr wirklich wichtig.', ohr: SELBST },
+        { text: 'Ich soll heute besonders genau auf ihre Haut achten.', ohr: APP }
+      ] },
+    { // Stationsalltag
+      situation: 'Auf einer hektischen Spätschicht läufst du mit einer Kollegin durch den Flur. Sie wirkt abgehetzt, legt Akten auf den Wagen und sagt im Vorbeigehen: „Hier ist es heute ganz schön stressig.“',
+      optionen: [
+        { text: 'Sie spielt auf mich an. Ich gebe wohl nicht genug Gas.', ohr: BEZ },
+        { text: 'Die Station ist heute wirklich voll und es ist viel zu tun.', ohr: SACH },
+        { text: 'Sie ist überlastet und braucht Unterstützung.', ohr: SELBST },
+        { text: 'Ich soll mit anpacken und etwas übernehmen.', ohr: APP }
+      ] },
+    { // Patientenkontakt
+      situation: 'Du stellst dich einem neuen Patienten vor und erklärst freundlich, dass du Auszubildende oder Auszubildender in der Pflege bist. Er mustert dich kurz und sagt mit einem leichten Schmunzeln: „Du bist aber noch sehr jung.“',
+      optionen: [
+        { text: 'Er traut mir wohl nicht viel zu.', ohr: BEZ },
+        { text: 'Er stellt fest, dass ich jung bin.', ohr: SACH },
+        { text: 'Er ist unsicher, ob er sich mir anvertrauen kann.', ohr: SELBST },
+        { text: 'Ich soll ihm zeigen, dass ich trotz meines Alters kompetent bin.', ohr: APP }
+      ] },
+    { // Skills Lab
+      situation: 'Nach einer praktischen Übung im Skills Lab kommt die Lehrkraft zu dir. Sie verschränkt die Arme, schaut dich ernst an und sagt: „Beim nächsten Mal bitte genauer auf die Hygiene achten.“',
+      optionen: [
+        { text: 'Sie hält mich für schlampig. Das trifft mich.', ohr: BEZ },
+        { text: 'Ich habe Hygieneschritte nicht sauber eingehalten.', ohr: SACH },
+        { text: 'Hygiene ist ihr extrem wichtig; das hat sie geärgert.', ohr: SELBST },
+        { text: 'Ich soll beim nächsten Mal die Hygienepunkte bewusster umsetzen.', ohr: APP }
+      ] },
+    { // Visite
+      situation: 'Während der Visite steht der Assistenzarzt am Bett, blickt in die Kurve und sagt knapp: „Bitte dokumentieren Sie die Vitalwerte lückenlos.“',
+      optionen: [
+        { text: 'Er zweifelt an mir. Der Ton fühlt sich abwertend an.', ohr: BEZ },
+        { text: 'Die Vitalwerte sollen vollständig dokumentiert werden.', ohr: SACH },
+        { text: 'Er wirkt angespannt; die Doku ist ihm sehr wichtig.', ohr: SELBST },
+        { text: 'Ich soll die Vitalwerte ab jetzt direkt nach jeder Messung dokumentieren.', ohr: APP }
+      ] },
+    { // Patientin im Zimmer
+      situation: 'Du betrittst das Zimmer einer älteren Patientin, die dich schon erwartet. Als sie dich sieht, lächelt sie erleichtert: „Schön, dass du da bist.“',
+      optionen: [
+        { text: 'Sie mag mich; das fühlt sich wertschätzend an.', ohr: BEZ },
+        { text: 'Sie nimmt meine Anwesenheit wahr. Ich bin da.', ohr: SACH },
+        { text: 'Sie war wohl einsam und ist jetzt erleichtert.', ohr: SELBST },
+        { text: 'Ich soll mir ein paar Minuten Zeit für sie nehmen.', ohr: APP }
+      ] },
+    { // Pause
+      situation: 'In der Pause schaut eine Mitschülerin in dein Berichtsheft, grinst und sagt halb im Scherz, halb ernst: „Du hast aber viel im Berichtsheft stehen.“',
+      optionen: [
+        { text: 'Sie ist neidisch oder lästert. Das sticht.', ohr: BEZ },
+        { text: 'Ich habe tatsächlich viele Einträge.', ohr: SACH },
+        { text: 'Sie vergleicht sich und ist unsicher.', ohr: SELBST },
+        { text: 'Ich soll ihr anbieten, ihr zu zeigen, wie ich dokumentiere.', ohr: APP }
+      ] },
+    { // Anweisung
+      situation: 'Nach einer Behandlung ruft dir eine erfahrene Pflegefachkraft über den Flur zu: „Den Verbandswagen musst du nachher noch auffüllen.“',
+      optionen: [
+        { text: 'Sie hält mich für nachlässig. Schon wieder so etwas.', ohr: BEZ },
+        { text: 'Der Wagen ist leer und muss aufgefüllt werden.', ohr: SACH },
+        { text: 'Sie ist genervt, weil das oft liegenbleibt.', ohr: SELBST },
+        { text: 'Ich soll den Verbandswagen nachher auffüllen.', ohr: APP }
+      ] },
+    { // Dozentin
+      situation: 'Am Ende der Stunde geht die Dozentin die Liste durch. Sie schaut zu dir, runzelt leicht die Stirn und sagt nüchtern: „Sie haben die Hausaufgabe nicht abgegeben.“',
+      optionen: [
+        { text: 'Sie hält mich für unzuverlässig. Unangenehm.', ohr: BEZ },
+        { text: 'Ich habe die Hausaufgabe nicht abgegeben.', ohr: SACH },
+        { text: 'Sie ist enttäuscht oder genervt, das spürt man.', ohr: SELBST },
+        { text: 'Ich soll die Hausaufgabe zeitnah nachreichen.', ohr: APP }
+      ] },
+    { // Körperpflege
+      situation: 'Du hilfst einem Patienten morgens bei der Körperpflege. Während du mit dem Waschlappen beginnst, verzieht er das Gesicht und sagt etwas ungeduldig: „Das Wasser ist aber ziemlich kalt.“',
+      optionen: [
+        { text: 'Er hält mich für unaufmerksam. Das fühlt sich wie Kritik an.', ohr: BEZ },
+        { text: 'Die Wassertemperatur passt nicht.', ohr: SACH },
+        { text: 'Ihm ist unbehaglich, vielleicht friert er.', ohr: SELBST },
+        { text: 'Ich soll das Wasser wärmer machen.', ohr: APP }
+      ] },
+    { // Feedbackgespräch
+      situation: 'Nach deinem zweiten Praxistag nimmt sich die Praxisanleiterin kurz Zeit für ein Feedback. Sie lächelt und sagt: „Heute hast du selbstständiger gearbeitet als gestern.“',
+      optionen: [
+        { text: 'Heißt das, gestern war ich nicht gut genug?', ohr: BEZ },
+        { text: 'Ich habe heute mehr Aufgaben allein übernommen.', ohr: SACH },
+        { text: 'Sie freut sich über meine Entwicklung. Das tut gut.', ohr: SELBST },
+        { text: 'Ich soll dieses Niveau morgen halten.', ohr: APP }
+      ] },
+    { // Stationsküche
+      situation: 'Du bringst Tabletts zurück in die Stationsküche. Eine Fachkraft spricht dich an, während sie Bestellungen einsortiert: „Denk bitte daran, die Essensbestellungen rechtzeitig abzugeben.“',
+      optionen: [
+        { text: 'Sie denkt wohl, dass ich oft etwas vergesse.', ohr: BEZ },
+        { text: 'Für die Bestellungen gibt es eine Frist.', ohr: SACH },
+        { text: 'Sie sorgt sich, weil sonst Chaos entsteht.', ohr: SELBST },
+        { text: 'Ich soll die Bestellungen rechtzeitig abgeben.', ohr: APP }
+      ] }
+  ];
+
+  var IMPULS_LAUT = {};
+  IMPULS_LAUT[SACH] = 'Du achtest stark auf Fakten und Inhalte. In der Pflege hilft das bei genauer Dokumentation und klaren Übergaben. Achte darauf, dass du Signale auf der Beziehungsebene und unausgesprochene Bedürfnisse nicht überhörst, vor allem bei verunsicherten Patientinnen und Patienten oder gestressten Kolleginnen und Kollegen.';
+  IMPULS_LAUT[BEZ] = 'Du hörst genau hin, wie jemand mit dir spricht. Das macht dich aufmerksam im Umgang mit anderen. Wenn dich etwas trifft, prüfe kurz, ob es wirklich um dich geht. Oft sagt das Gegenüber mehr über sich selbst als über dich. Nachfragen hilft mehr als Grübeln.';
+  IMPULS_LAUT[SELBST] = 'Du nimmst Stimmungen und Bedürfnisse gut wahr. Das ist in der Pflege eine Stärke. Achte zusätzlich auf die Sachebene: Was ist zu tun, zu dokumentieren, zu entscheiden? Sonst bleiben Aufgaben liegen.';
+  IMPULS_LAUT[APP] = 'Du hörst schnell heraus, was zu tun ist, und handelst. Das macht dich verlässlich. Prüfe vor dem Loslegen kurz: Wollte das Gegenüber wirklich, dass ich etwas tue? Oder war es ein Bericht, ein Gefühl, ein Hinweis? Nicht jede Aussage ist ein Auftrag.';
+
+  var IMPULS_LEISE = {};
+  IMPULS_LEISE[SACH] = 'Die Sachebene hörst du seltener zuerst. Frag dich bei wichtigen Aussagen einmal ganz nüchtern: Was wird hier inhaltlich gesagt?';
+  IMPULS_LEISE[BEZ] = 'Auf die Beziehungsebene achtest du wenig. Das kann entlasten. Es kann aber auch dazu führen, dass du Spannungen spät bemerkst. Frag dich gelegentlich: Wie steht mein Gegenüber gerade zu mir?';
+  IMPULS_LEISE[SELBST] = 'Das Selbstoffenbarungsohr ist bei dir eher leise. Dabei sagt das Gegenüber oft viel über sich selbst: Sorge, Stress, Unsicherheit. In der Pflege ist das der Zugang zu Bedürfnissen und Vertrauen.';
+  IMPULS_LEISE[APP] = 'Aufforderungen hörst du seltener heraus. Das schützt dich davor, jede Äußerung als Auftrag zu nehmen. Prüfe trotzdem gelegentlich: Wartet hier jemand darauf, dass ich etwas tue?';
+
+  /* ---------- Hilfsfunktionen ---------- */
+  function shuffle(arr) { // Fisher-Yates
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  // Zum Nachlesen: die Äußerung selbst zeigen (steht in „…“), sonst den ersten Satz
+  function firstSentence(t) {
+    var q = t.match(/„[^“]+“/);
+    if (q) return q[0];
+    var i = t.indexOf('. ');
+    return i === -1 ? t : t.slice(0, i + 1);
+  }
+
+  /* ---------- Zustand ---------- */
+  var state = { items: [], index: 0 };
+  // items[i] = { sit, order: [optionen gemischt], chosen: null|idx }
+
+  function newRound() {
+    state.items = shuffle(SITUATIONEN.slice()).map(function (sit) {
+      return { sit: sit, order: shuffle(sit.optionen.slice()), chosen: null };
+    });
+    state.index = 0;
+  }
+
+  function show(view) {
+    $('view-quiz').hidden = view !== 'quiz';
+    $('view-result').hidden = view !== 'result';
+    window.scrollTo(0, 0);
+  }
+
+  function setHint(text) { $('q-hint').textContent = text; $('q-options').classList.toggle('missing', !!text); }
+
+  /* ---------- Frage-Ansicht ---------- */
+  function renderQuestion() {
+    var item = state.items[state.index];
+    var total = state.items.length;
+    $('intro').hidden = state.index !== 0;
+    $('q-pos').textContent = String(state.index + 1);
+    $('q-total').textContent = String(total);
+    $('q-fill').style.width = ((state.index + 1) / total * 100) + '%';
+    $('q-bar').setAttribute('aria-valuemax', String(total));
+    $('q-bar').setAttribute('aria-valuenow', String(state.index + 1));
+    $('q-text').textContent = item.sit.situation;
+    setHint('');
+
+    var box = $('q-options');
+    box.textContent = '';
+    var name = 'antwort-' + state.index;
+    item.order.forEach(function (opt, i) {
+      var lab = el('label', 'opt');
+      var inp = document.createElement('input');
+      inp.type = 'radio'; inp.name = name; inp.value = String(i);
+      inp.checked = item.chosen === i;
+      var dot = el('span', 'opt-dot'); dot.setAttribute('aria-hidden', 'true');
+      lab.appendChild(inp); lab.appendChild(dot); lab.appendChild(el('span', 'opt-text', opt.text));
+      if (item.chosen === i) lab.classList.add('is-selected');
+      inp.addEventListener('change', function () {
+        item.chosen = i; // sofort speichern
+        var labs = box.querySelectorAll('.opt');
+        for (var k = 0; k < labs.length; k++) labs[k].classList.toggle('is-selected', k === i);
+        setHint('');
+      });
+      box.appendChild(lab);
+    });
+
+    $('btn-back').hidden = state.index === 0;
+    $('btn-main').textContent = state.index === total - 1 ? 'Ergebnis ansehen' : 'Weiter';
+  }
+
+  function goTo(i) {
+    state.index = i;
+    renderQuestion();
+    window.scrollTo(0, 0);
+    $('q-text').focus({ preventScroll: true });
+  }
+
+  function mainAction() {
+    var item = state.items[state.index];
+    if (item.chosen === null) {
+      setHint('Bitte wähle eine Antwort.');
+      return;
+    }
+    if (state.index < state.items.length - 1) goTo(state.index + 1);
+    else renderResult();
+  }
+
+  $('btn-main').addEventListener('click', mainAction);
+  $('btn-back').addEventListener('click', function () { if (state.index > 0) goTo(state.index - 1); });
+  $('q-options').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); mainAction(); }
+  });
+
+  /* ---------- Ergebnis ---------- */
+  function renderResult() {
+    var total = state.items.length;
+    var votes = {};
+    OHREN.forEach(function (o) { votes[o] = 0; });
+    state.items.forEach(function (it) { votes[it.order[it.chosen].ohr]++; });
+
+    var values = OHREN.map(function (o) { return votes[o]; });
+    var maxVal = Math.max.apply(null, values);
+    var minVal = Math.min.apply(null, values);
+    // lautestes Ohr: alle mit höchstens 1 Stimme Abstand zum Maximum
+    var laut = OHREN.filter(function (o) { return votes[o] >= maxVal - 1; });
+    // leisestes Ohr: alle mit höchstens 1 Stimme Abstand zum Minimum, aber unter dem Maximum
+    var leise = OHREN.filter(function (o) { return votes[o] <= minVal + 1 && laut.indexOf(o) === -1; });
+
+    $('res-lead').textContent = 'So hast du in den ' + total + ' Situationen gehört.';
+
+    var bars = $('res-bars');
+    bars.textContent = '';
+    OHREN.forEach(function (o) {
+      var li = el('li', 'ear-item' + (votes[o] === maxVal ? ' is-top' : ''));
+      var row = el('div', 'ear-row');
+      row.appendChild(el('span', 'ear-name', o));
+      row.appendChild(el('span', 'ear-count', votes[o] + ' von ' + total));
+      li.appendChild(row);
+      var track = el('div', 'ear-track'); track.setAttribute('aria-hidden', 'true');
+      var fill = el('div', 'ear-fill'); fill.style.width = (votes[o] / total * 100) + '%';
+      track.appendChild(fill);
+      li.appendChild(track);
+      bars.appendChild(li);
+    });
+
+    function blocks(target, list, texts) {
+      target.textContent = '';
+      list.forEach(function (o) {
+        var b = el('div', 'ear-block');
+        b.appendChild(el('h3', null, o));
+        b.appendChild(el('p', null, texts[o]));
+        target.appendChild(b);
+      });
+    }
+    blocks($('res-loud'), laut, IMPULS_LAUT);
+    blocks($('res-quiet'), leise, IMPULS_LEISE);
+    $('res-quiet-card').hidden = leise.length === 0;
+
+    var rv = $('res-review');
+    rv.textContent = '';
+    state.items.forEach(function (it, n) {
+      var a = it.order[it.chosen];
+      var li = el('li');
+      var sit = el('p', 'rv-sit');
+      sit.appendChild(el('span', 'rv-num', (n + 1) + '. '));
+      sit.appendChild(document.createTextNode(firstSentence(it.sit.situation)));
+      li.appendChild(sit);
+      li.appendChild(el('p', 'rv-ans', a.text));
+      var ear = el('p', 'rv-ear', 'Ohr: ');
+      ear.appendChild(el('strong', null, a.ohr));
+      li.appendChild(ear);
+      rv.appendChild(li);
+    });
+    var folds = document.querySelectorAll('#view-result details');
+    for (var f = 0; f < folds.length; f++) folds[f].open = false;
+
+    show('result');
+    $('res-card').focus({ preventScroll: true });
+  }
+
+  $('btn-again').addEventListener('click', function () {
+    newRound();
+    $('ears-fold').open = false;
+    show('quiz');
+    goTo(0);
+  });
+
+  /* ---------- Start ---------- */
+  newRound();
+  renderQuestion();
 })();
 </script>
 

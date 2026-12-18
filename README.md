@@ -1,6 +1,6 @@
 # 4-Ohren-Selbsttest – Welches Ohr nutzt du am meisten?
 
-**Das eigene Hören reflektieren — zeigt dein dominantes und dein leisestes Ohr**
+**Das eigene Hören reflektieren: zeigt dein lautestes und dein leisestes Ohr**
 
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE) [![Inhalte: CC BY-SA 4.0](https://img.shields.io/badge/Inhalte-CC%20BY--SA%204.0-blue.svg)](LICENSE-CONTENT.md)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.github.io/vier-ohren-selbsttest/index.html)
@@ -8,32 +8,34 @@
 ![Modell](https://img.shields.io/badge/Modell-Schulz%20von%20Thun-teal)
 ![PWA](https://img.shields.io/badge/PWA-offline--f%C3%A4hig-teal)
 
-Dieses Repository enthält einen interaktiven Selbsttest für Pflegeauszubildende, der auf dem 4-Ohren-Modell von Friedemann Schulz von Thun basiert. Der Test zeigt, mit welchem „Ohr" (Sach-, Beziehungs-, Selbstoffenbarungs- oder Appellohr) du in typischen Pflege- und Lernsituationen bevorzugt hörst – **und welches Ohr du am seltensten nutzt.** Genau das leise Ohr ist didaktisch der spannendste Punkt: Dort liegt das Entwicklungspotenzial.
+Dieses Repository enthält einen interaktiven Selbsttest für Pflegeauszubildende, der auf dem 4-Ohren-Modell (Kommunikationsquadrat) von Friedemann Schulz von Thun basiert. Der Test zeigt, mit welchem „Ohr“ (Sach-, Selbstoffenbarungs-, Beziehungs- oder Appellohr) du in typischen Pflege- und Lernsituationen zuerst hörst, und welches Ohr bei dir am leisesten ist. Es ist ein Selbsttest ohne richtig und falsch.
 
 **[Hier klicken, um den 4-Ohren-Selbsttest direkt online auszuprobieren!](https://FlorianLoyns.github.io/vier-ohren-selbsttest/)**
 
 ## Beschreibung
 
-Der Selbsttest umfasst 12 alltagsnahe Szenarien aus Schule, Praxis und Patient:innenkontakt. Zu jedem Szenario gibt es vier mögliche Reaktionen, die jeweils einem der vier „Ohren" entsprechen:
+Der Selbsttest umfasst 12 alltagsnahe Situationen aus Schule, Praxis und Kontakt mit Patientinnen und Patienten. Zu jeder Situation gibt es vier mögliche Antworten, die jeweils einem der vier Ohren entsprechen:
 
-- **Sachohr** – Wahrnehmen von Fakten und Inhalten
-- **Beziehungsohr** – Wahrnehmen von Wertschätzung oder Kritik in der Botschaft
-- **Selbstoffenbarungsohr** – Wahrnehmen, wie es dem Gegenüber geht oder was es von sich zeigt
-- **Appellohr** – Wahrnehmen von Handlungsaufforderungen
+- **Sachohr**: Worum geht es? Welche Fakten höre ich?
+- **Selbstoffenbarungsohr** (auch: Selbstkundgabe): Was sagt die Person über sich selbst?
+- **Beziehungsohr**: Wie steht sie zu mir? Was hält sie von mir?
+- **Appellohr**: Was soll ich tun?
 
-Nach Beantwortung aller Fragen zeigt die Auswertung dein **dominantes Ohr**, dein **leisestes Ohr**, die Prozentverteilung aller vier Ohren sowie passende Praxis-Impulse. Ein Kasten „Grenzen des Modells" ordnet den Test wissenschaftlich ein.
+Am Ende zeigt die Auswertung für jedes Ohr einen Balken mit der Anzahl („x von 12“), dein lautestes und dein leisestes Ohr mit einem Impuls für die Praxis, deine Antworten zum Nachlesen und die Grenzen des Modells. Der Test stellt keine Diagnose, er regt zum Nachdenken an.
 
 ## Didaktischer Hintergrund
 
-Das 4-Ohren-Modell (auch Kommunikationsquadrat) wurde von Friedemann Schulz von Thun in *Miteinander reden* (1981) eingeführt. Es ist ein in der Kommunikationspsychologie anerkanntes Modell, allerdings eine bewusste Vereinfachung: Reale Kommunikation spricht meist mehrere Ohren gleichzeitig an, und Kontext, Beziehung und Situation beeinflussen das Hören stark. Der Test ist deshalb als **Reflexionswerkzeug** konzipiert, nicht als Diagnostik.
+Nach Schulz von Thun hat jede Äußerung vier Seiten: Sachinhalt, Selbstoffenbarung, Beziehung und Appell. Entsprechend hört man mit vier Ohren. Das Modell vereinfacht: Die meisten Äußerungen sprechen mehrere Ohren zugleich an, und wie man hört, hängt von Situation, Beziehung und Stimmung ab. Zwölf Situationen sind eine Momentaufnahme, kein Test im wissenschaftlichen Sinn. Deshalb gibt es keine Punkte und keine Bewertung. Nach jeder Antwort wird bewusst nicht aufgelöst, welches Ohr es war, damit die folgenden Antworten spontan bleiben.
+
+Quelle: Schulz von Thun F. Miteinander reden 1: Störungen und Klärungen. Reinbek: Rowohlt.
 
 ## Verwendung
 
-1. Öffne die Webseite über den [Link oben](https://FlorianLoyns.github.io/vier-ohren-selbsttest/).
-2. Lies jede Situation und wähle die Antwort, die am ehesten deiner spontanen Reaktion entspricht.
-3. Klicke dich mit „Weiter" durch alle Szenarien.
-4. Am Ende siehst du dein dominantes und dein leisestes Ohr, eine Prozentverteilung sowie didaktische Impulse.
-5. Mit „Test neu starten" kannst du den Durchlauf wiederholen – die Fragen erscheinen in zufälliger Reihenfolge.
+1. Öffne die Webseite über den [Link oben](https://FlorianLoyns.github.io/vier-ohren-selbsttest/). Die erste Situation erscheint sofort; „Was sind die vier Ohren?“ lässt sich aufklappen.
+2. Lies jede Situation und wähle, was du spontan zuerst heraushörst. Die Auswahl wird sofort gespeichert.
+3. Mit „Weiter“ und „Zurück“ blätterst du durch die 12 Situationen.
+4. Am Ende siehst du dein Ergebnis mit Balken, lautestem und leisestem Ohr und deinen Antworten.
+5. Mit „Noch einmal“ startest du einen neuen Durchlauf, die Situationen werden neu gemischt.
 
 ## Anforderungen
 
@@ -43,7 +45,8 @@ Aktueller Webbrowser (Chrome, Firefox, Safari, Edge). Keine zusätzliche Softwar
 
 - Erstellt mit HTML, CSS und JavaScript – keine Build-Tools nötig.
 - Die Fragen werden bei jedem Aufruf zufällig neu gemischt.
-- Die Antwortoptionen werden pro Frage zufällig gemischt (Reihenfolge bleibt beim Zurückblättern erhalten).
+- Die Antworten werden pro Situation zufällig gemischt (Reihenfolge bleibt beim Zurückblättern erhalten).
+- Hell- und Dunkelmodus, Bedienung per Tastatur (Pfeiltasten, Enter), eingebettete Schrift Inter.
 - Die Auswertung erfolgt ausschließlich im Browser. Es werden keine Daten gespeichert oder übertragen.
 - Keine externen Abhängigkeiten – läuft vollständig offline im Browser.
 - **PWA**: installierbar auf Desktop und Smartphone, offline-fähig via Service Worker.
