@@ -3,14 +3,14 @@
 **Das eigene Hören reflektieren: zeigt dein lautestes und dein leisestes Ohr**
 
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-green.svg)](LICENSE) [![Inhalte: CC BY-SA 4.0](https://img.shields.io/badge/Inhalte-CC%20BY--SA%204.0-blue.svg)](LICENSE-CONTENT.md)
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.github.io/vier-ohren-selbsttest/index.html)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-blue)](https://florianloyns.com/vier-ohren-selbsttest/index.html)
 ![Keine Abhängigkeiten](https://img.shields.io/badge/Abh%C3%A4ngigkeiten-keine-brightgreen)
 ![Modell](https://img.shields.io/badge/Modell-Schulz%20von%20Thun-teal)
 ![PWA](https://img.shields.io/badge/PWA-offline--f%C3%A4hig-teal)
 
 Dieses Repository enthält einen interaktiven Selbsttest für Pflegeauszubildende, der auf dem 4-Ohren-Modell (Kommunikationsquadrat) von Friedemann Schulz von Thun basiert. Der Test zeigt, mit welchem „Ohr“ (Sach-, Selbstoffenbarungs-, Beziehungs- oder Appellohr) du in typischen Pflege- und Lernsituationen zuerst hörst, und welches Ohr bei dir am leisesten ist. Es ist ein Selbsttest ohne richtig und falsch.
 
-**[Hier klicken, um den 4-Ohren-Selbsttest direkt online auszuprobieren!](https://FlorianLoyns.github.io/vier-ohren-selbsttest/)**
+**[Hier klicken, um den 4-Ohren-Selbsttest direkt online auszuprobieren!](https://florianloyns.com/vier-ohren-selbsttest/)**
 
 ## Beschreibung
 
@@ -31,7 +31,7 @@ Quelle: Schulz von Thun F. Miteinander reden 1: Störungen und Klärungen. Reinb
 
 ## Verwendung
 
-1. Öffne die Webseite über den [Link oben](https://FlorianLoyns.github.io/vier-ohren-selbsttest/). Die erste Situation erscheint sofort; „Was sind die vier Ohren?“ lässt sich aufklappen.
+1. Öffne die Webseite über den [Link oben](https://florianloyns.com/vier-ohren-selbsttest/). Die erste Situation erscheint sofort; „Was sind die vier Ohren?“ lässt sich aufklappen.
 2. Lies jede Situation und wähle, was du spontan zuerst heraushörst. Die Auswahl wird sofort gespeichert.
 3. Mit „Weiter“ und „Zurück“ blätterst du durch die 12 Situationen.
 4. Am Ende siehst du dein Ergebnis mit Balken, lautestem und leisestem Ohr und deinen Antworten.
