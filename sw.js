@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vier-ohren-selbsttest-v7';
+const CACHE_NAME = 'vier-ohren-selbsttest-v8';
 const ASSETS = [
   './',
   './index.html',
